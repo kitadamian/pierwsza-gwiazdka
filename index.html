@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierwsza gwiazdka – gra o wigilijnych tradycjach</title>
+<meta name="description" content="Gra edukacyjno-rozrywkowa o przygotowaniach do Wigilii, potrawach i tradycjach świątecznych w Polsce i na świecie. Źródła: ministerstwa, muzea, UNESCO. Tryb ciemny, dźwięk, wyszukiwarka przepisów.">
+<meta name="theme-color" content="#101a15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a15'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23e3b45f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#gra">Przejdź do gry</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5l2 6.1 6.1 2-6.1 2-2 6.1-2-6.1-6.1-2 6.1-2z"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>Pierwsza gwiazdka</strong>
+        <small>gra o wigilijnych tradycjach</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Sekcje strony">
+      <a href="#gra">Gra</a>
+      <a href="#przepisy">Przepisy</a>
+      <a href="#tradycje">Tradycje</a>
+      <a href="#wiedza">Źródła</a>
+      <a href="#spolecznosci">Społeczności</a>
+      <a href="#o-grze">O grze</a>
+    </nav>
+
+    <div class="controls" role="group" aria-label="Ustawienia">
+      <button class="ctrl" id="btn-theme" type="button" aria-pressed="true" aria-label="Tryb ciemny" title="Przełącz tryb jasny i ciemny">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="sr">Tryb ciemny</span>
+      </button>
+      <button class="ctrl" id="btn-music" type="button" aria-pressed="false" aria-label="Muzyka w tle" title="Muzyka w tle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.5l9-2v10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="ctrl-label">Muzyka</span>
+      </button>
+      <button class="ctrl" id="btn-sfx" type="button" aria-pressed="true" aria-label="Efekty dźwiękowe" title="Efekty dźwiękowe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4-3v11l-4-3H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 9a4 4 0 010 6M17.6 6.6a7.5 7.5 0 010 10.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="ctrl-label">Dźwięki</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Gra edukacyjna · Wigilia Bożego Narodzenia</p>
+        <h1>Zanim zabłyśnie <em>pierwsza gwiazdka</em></h1>
+        <p class="lead">Trzy krótkie gry o przygotowaniach do Wigilii, potrawach i zwyczajach z Polski i świata. Po każdej odpowiedzi dostajesz wyjaśnienie i link do źródła – od ministerstw i muzeów po UNESCO.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#gra">Zagraj teraz</a>
+          <a class="btn btn-ghost" href="#przepisy">Szukaj przepisów</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Tryby gry</dt><dd>3</dd></div>
+          <div><dt>Źródła w grze</dt><dd id="fact-sources">–</dd></div>
+          <div><dt>Przepisy i opisy</dt><dd id="fact-recipes">–</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 460" role="presentation">
+          <defs>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--gold)" stop-opacity=".9"/>
+              <stop offset="1" stop-color="var(--gold)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 400V210a150 150 0 01300 0v190" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
+          <path d="M84 400V212a126 126 0 01252 0v188" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 7"/>
+          <circle cx="210" cy="96" r="34" fill="url(#glow)" opacity=".55"/>
+          <path d="M210 44l13 34 34 13-34 13-13 34-13-34-34-13 34-13z" fill="var(--gold)"/>
+          <g stroke="var(--wheat)" stroke-width="2" fill="none" opacity=".9">
+            <path d="M150 396c0-58 8-96 26-126"/>
+            <path d="M162 340l-14-10M168 318l-14-10M174 296l-14-10M156 362l-14-10"/>
+            <path d="M270 396c0-58-8-96-26-126"/>
+            <path d="M258 340l14-10M252 318l14-10M246 296l14-10M264 362l14-10"/>
+          </g>
+          <ellipse cx="210" cy="404" rx="126" ry="18" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.4"/>
+          <ellipse cx="210" cy="400" rx="96" ry="12" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <g fill="var(--accent)">
+            <circle cx="176" cy="398" r="4"/><circle cx="196" cy="394" r="4"/><circle cx="216" cy="396" r="4"/>
+            <circle cx="236" cy="400" r="4"/><circle cx="204" cy="404" r="3.4"/><circle cx="228" cy="392" r="3.4"/>
+          </g>
+        </svg>
+        <p class="art-note">Stół, siano pod obrusem, dwanaście smaków – albo pięć, siedem, dziewięć. Sprawdź, co mówią źródła.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRA -->
+  <section id="gra" class="section game-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Rozgrywka</p>
+        <h2>Trzy sposoby na sprawdzenie wiedzy</h2>
+        <p class="section-sub">Każda runda to kilka pytań. Nie ma kar za błąd – jest wyjaśnienie i odnośnik do materiału źródłowego.</p>
+      </div>
+
+      <div class="game" id="game">
+        <div class="mode-tabs" role="group" aria-label="Wybierz tryb gry">
+          <button class="mode-tab is-active" type="button" data-mode="quiz" aria-pressed="true">
+            <span class="mode-title">Quiz wiedzy</span>
+            <span class="mode-desc">Potrawy, regiony, historia</span>
+          </button>
+          <button class="mode-tab" type="button" data-mode="country" aria-pressed="false">
+            <span class="mode-title">Kraj i tradycja</span>
+            <span class="mode-desc">Dopasuj zwyczaj do miejsca</span>
+          </button>
+          <button class="mode-tab" type="button" data-mode="myth" aria-pressed="false">
+            <span class="mode-title">Prawda czy mit</span>
+            <span class="mode-desc">Szybkie rozstrzygnięcia</span>
+          </button>
+        </div>
+
+        <div class="game-panel">
+          <div class="hud">
+            <div class="hud-item">
+              <span class="hud-label">Tryb</span>
+              <span class="hud-value" id="hud-mode">Quiz wiedzy</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">Pytanie</span>
+              <span class="hud-value" id="hud-progress">1 / 8</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">Punkty</span>
+              <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">Seria</span>
+              <span class="hud-value" id="hud-streak">0</span>
+            </div>
+            <div class="hud-item hud-best">
+              <span class="hud-label">Rekord</span>
+              <span class="hud-value" id="hud-best">–</span>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
+
+          <div class="stage" id="stage">
+            <p class="stage-kicker" id="stage-kicker">Quiz wiedzy</p>
+            <h3 class="stage-question" id="stage-question">Ładowanie pytań…</h3>
+            <div class="answers" id="answers"></div>
+            <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+            <div class="stage-actions">
+              <button class="btn btn-primary" id="btn-next" type="button" hidden>Następne pytanie</button>
+              <button class="btn btn-ghost" id="btn-restart" type="button">Zacznij od nowa</button>
+            </div>
+          </div>
+
+          <div class="stage stage-end" id="stage-end" hidden>
+            <p class="stage-kicker">Koniec rundy</p>
+            <h3 class="stage-question" id="end-title">Dobra robota</h3>
+            <p class="end-score"><span id="end-points">0</span> pkt · <span id="end-correct">0</span> poprawnych odpowiedzi</p>
+            <p class="end-note" id="end-note"></p>
+            <div class="stage-actions">
+              <button class="btn btn-primary" id="btn-again" type="button">Zagraj ponownie</button>
+              <a class="btn btn-ghost" href="#wiedza">Zobacz źródła</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="micro">Pytania losowane z banku; każda runda może wyglądać inaczej. Postęp rundy trwa do odświeżenia strony.</p>
+    </div>
+  </section>
+
+  <!-- PRZEPISY -->
+  <section id="przepisy" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kuchnia</p>
+        <h2>Przepisy i opisy potraw</h2>
+        <p class="section-sub">Wyszukiwarka po materiałach zewnętrznych: darmowych publikacjach UNESCO i NFZ, stronach ministerstw oraz muzeów. Filtruj po nazwie, regionie lub typie dania.</p>
+      </div>
+
+      <div class="search-block">
+        <label class="field">
+          <span>Szukaj potrawy, regionu lub składnika</span>
+          <input id="recipe-search" type="search" placeholder="np. barszcz, kutia, Opolskie, mak" autocomplete="off">
+        </label>
+        <div class="chips" id="recipe-chips" role="group" aria-label="Filtruj po kategorii"></div>
+        <p class="result-count" id="recipe-count" aria-live="polite"></p>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid"></div>
+      <p class="empty" id="recipe-empty" hidden>Brak wyników dla tego zapytania. Spróbuj krótszej frazy albo wybierz „wszystkie”.</p>
+      <p class="micro">Oznaczenia: <strong>przepis</strong> – źródło zawiera recepturę; <strong>opis</strong> – źródło omawia potrawę lub tradycję. Linki otwierają strony instytucji w nowej karcie.</p>
+    </div>
+  </section>
+
+  <!-- TRADYCJE -->
+  <section id="tradycje" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kultura i historia</p>
+        <h2>Tradycje, które różnią się od siebie</h2>
+        <p class="section-sub">Krótkie karty z ciekawostkami. Każda ma źródło – najczęściej ministerstwo, muzeum lub instytucję dziedzictwa.</p>
+      </div>
+      <div class="trad-groups">
+        <div>
+          <h3 class="group-title">Polska, region po regionie</h3>
+          <div class="trad-grid" id="trad-polska"></div>
+        </div>
+        <div>
+          <h3 class="group-title">Świat i dziedzictwo</h3>
+          <div class="trad-grid" id="trad-swiat"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIEDZA -->
+  <section id="wiedza" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Do dalszej nauki</p>
+        <h2>Materiały, publikacje, wystawy</h2>
+        <p class="section-sub">Darmowe PDF-y, karty dziedzictwa i teksty instytucji. To nie jest lista linków „na zapas” – każdy element był sprawdzany przy budowie gry.</p>
+      </div>
+      <div id="material-groups"></div>
+      <p class="micro">Niektóre publikacje są w języku angielskim. Strony zewnętrzne mogą zmieniać adresy – jeśli link nie działa, szukaj tytułu w witrynie instytucji.</p>
+    </div>
+  </section>
+
+  <!-- SPOLECZNOSCI -->
+  <section id="spolecznosci" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Rozmowa</p>
+        <h2>Grupy i fora o kulturze</h2>
+        <p class="section-sub">Miejsca, gdzie można dopytać, porównać zwyczaje i podzielić się przepisem. To społeczności użytkowników, nie źródła naukowe.</p>
+      </div>
+      <div class="community-grid" id="community-grid"></div>
+      <div class="callout">
+        <h3>Jak korzystać z forów rozsądnie</h3>
+        <ul>
+          <li>Traktuj odpowiedzi jako trop, nie jako potwierdzenie faktu.</li>
+          <li>Sprawdź twierdzenie w publikacji instytucji – linki są w sekcji „Źródła”.</li>
+          <li>Pamiętaj, że zwyczaje różnią się regionalnie; jedna relacja nie opisuje całej Polski.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- O GRZE -->
+  <section id="o-grze" class="section">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">O grze</p>
+        <h2>Rozrywka, która nie zmyśla</h2>
+        <p>Gra powstała jako połączenie quizu i małego przewodnika. Mechanika jest prosta: pytanie, wybór, wyjaśnienie, źródło. Treść opiera się na materiałach instytucji publicznych, muzeów i UNESCO.</p>
+
+        <h3>Co jest w środku</h3>
+        <ul class="ticks">
+          <li>Trzy tryby: quiz, dopasowanie kraju, prawda czy mit.</li>
+          <li>Wyszukiwarka przepisów i opisów potraw z linkami do publikacji.</li>
+          <li>Karty tradycji regionalnych i zagranicznych.</li>
+          <li>Tryb ciemny i jasny, sterowanie klawiaturą, ograniczone animacje.</li>
+          <li>Muzyka w tle i efekty dźwiękowe z osobnymi przełącznikami.</li>
+        </ul>
+
+        <h3>Czego gra nie twierdzi</h3>
+        <p>Nie istnieje jedna urzędowa lista „dwunastu potraw wigilijnych”. Tradycje różnią się regionalnie i rodzinnie, a źródła historyczne pokazują różne liczby dań. Dlatego gra pokazuje różnice, a nie jeden kanon. Nie podajemy też danych, których nie potwierdzają źródła – jeśli czegoś brakuje, lepiej to zostawić niż dopisać.</p>
+
+        <h3>Dźwięk i dostępność</h3>
+        <p>Muzyka to autorska, proceduralna melodia generowana w przeglądarce (Web Audio API) – bez nagrań i bez cudzych utworów. Efekty dźwiękowe też są syntezowane. Oba kanały można wyłączyć. Gra respektuje ustawienie „ogranicz animacje” i nie wymaga myszy.</p>
+
+        <h3>Prywatność</h3>
+        <p>Gra nie zbiera danych i nie wysyła ich na serwer. Ustawienia i rekordy trzymamy tylko w pamięci karty – po odświeżeniu strony znikają.</p>
+      </div>
+
+      <aside class="author-card">
+        <p class="author-eyebrow">Autor gry</p>
+        <h3>Damian Kita</h3>
+        <p>Koncepcja, treść i wykonanie. Linki do autora i jego prac:</p>
+        <a class="author-link" href="https://linktr.ee/kitadamian" target="_blank" rel="noopener noreferrer">
+          linktr.ee/kitadamian
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <p class="author-meta">Data sprawdzenia źródeł: 22 grudnia 2026. Jeśli link przestał działać, napisz – poprawię.</p>
+        <div class="author-badges">
+          <span>Responsywna</span>
+          <span>Tryb ciemny</span>
+          <span>Bez zbierania danych</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Pierwsza gwiazdka</strong> – gra edukacyjno-rozrywkowa o Wigilii. Treści opracowane na podstawie źródeł instytucji publicznych, muzeów i UNESCO; linki prowadzą do materiałów zewnętrznych, których nie kontrolujemy.</p>
+    <p class="foot-links">
+      <a href="https://linktr.ee/kitadamian" target="_blank" rel="noopener noreferrer">Autor: Damian Kita</a>
+      <a href="#wiedza">Źródła</a>
+      <a href="#o-grze">O grze</a>
+    </p>
+  </div>
+</footer>
+
+<noscript><p class="wrap noscript">Gra potrzebuje JavaScriptu. Treści o tradycjach i przepisach są też dostępne w źródłach linkowanych w kodzie strony.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
